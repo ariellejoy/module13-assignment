@@ -18,7 +18,7 @@ from fastapi import Body,FastAPI, Depends, HTTPException, status, Request, Form
 # status provides reasonable names for response codes
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer 
-from fastapi.staticfiles import StaticFile
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from sqlalchemy.orm import Session # represents a connection/session used to interact with db
