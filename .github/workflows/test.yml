@@ -111,8 +111,8 @@ jobs:
         with:
           push: true
           tags: |
-            ariellejoy/module12-assignment:latest
-            ariellejoy/module12-assignment:${{ github.sha }}
+            ariellejoy/module13-assignment:latest
+            ariellejoy/module13-assignment:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=ariellejoy/module12-assignment:cache
+          cache-from: type=registry,ref=ariellejoy/module13-assignment:cache
           cache-to: type=inline,mode=max
