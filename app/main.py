@@ -10,17 +10,21 @@ from contextlib import asynccontextmanager # helps manage processes that happen 
 from datetime import datetime, timezone, timedelta # works with dates/times, manages timezones, represents duration
 from uuid import UUID # unique identifiers
 from typing import List # allows for describing of a list of items in Python's type hints
-from fastapi import FastAPI, Depends, HTTPException, status
+
+from fastapi import Body,FastAPI, Depends, HTTPException, status, Request, Form
 # FastAPI is the main tool used to create the API 
 # Depends allows FastAPI to automatically provide things a function needs
 # HTTPException allows the API to return an error to the person making a request
 # status provides reasonable names for response codes
-from fastapi.responses import FileResponse
-from fastapi.security import OAuth2PasswordRequestForm
-# handles username/password login submitted through form
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, JSONResponse
+from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer 
+from fastapi.staticfiles import StaticFile
+from fastapi.templating import Jinja2Templates
+
 from sqlalchemy.orm import Session # represents a connection/session used to interact with db
 
 from pathlib import Path
+import uvicorn # ASGI server used to run FastAPI
 
 # importing app files
 from app.auth.dependencies import get_current_active_user
@@ -50,12 +54,31 @@ app = FastAPI( # name of app
 )
 # this is important because the API endpoints that we create later will be attached to this application using app
 
-# ------------------------------------------------------------------------------
-# Root Endpoint
-# ------------------------------------------------------------------------------
-@app.get("/")
-def read_root():
-    return {"message": "Welcome to the Calculations API!"}
+# Mount the static files directory
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# Set up Jinja2 templates directory
+templates = Jinja2Templates(directory="templates")
+
+# Home page route
+@app.get("/", response_class=HTMLResponse, tags=["web"])
+def read_index(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+# Login page route
+@app.get("/login", response_class=HTMLResponse, tags=["web"])
+def login_page(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+# Registration page route
+@app.get("/register", response_class=HTMLResponse, tags=["web"])
+def register_page(request: Request):
+    return templates.TemplateResponse("register.html", {"request": request})
+
+# Dashboard page Route
+@app.get("/dashboard", response_class=HTMLResponse, tags=["web"])
+def dashboard_page(request: Request):
+    return templates.TemplateResponse("dashboard.html", {"request": request})
 
 # ------------------------------------------------------------------------------
 # Health Endpoint
