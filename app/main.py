@@ -54,11 +54,17 @@ app = FastAPI( # name of app
 )
 # this is important because the API endpoints that we create later will be attached to this application using app
 
-# Mount the static files directory
-app.mount("/static", StaticFiles(directory="static"), name="static")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Set up Jinja2 templates directory
-templates = Jinja2Templates(directory="templates")
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
+templates = Jinja2Templates(
+    directory=BASE_DIR / "templates"
+)
 
 # Home page route
 @app.get("/", response_class=HTMLResponse, tags=["web"])
