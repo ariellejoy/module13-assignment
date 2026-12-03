@@ -1,29 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{% block title %}Calculations App{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+<!-- defines the layout for the application -->
+<!-- THE MAIN TEMPLATE -->
+<!-- purpose of this file is to create a common layout that other pages can reuse -->
+
+<!-- uses HTML, Jinga, and FastAPI -->
+
+<!DOCTYPE html> <!-- tells the browser that it uses HTML5 (standard version used to structure modern webpages) -->
+<html lang="en"> 
+<!-- html = beginning of doc -->
+<!-- primary language = english -->
+<head> <!-- displays info about the webpage that is not directly displayed in the main content -->
+    <meta charset="UTF-8"> <!-- provides metadata, specifies the character encoding -->
+    <title>{% block title %}Calculations App{% endblock %}</title> <!-- combines HTML and Jinja2 -->
+    <!-- defines the title displayed and creates a block with the default title set -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}"> <!-- connects page to external CSS stylesheet -->
     {% block head %}{% endblock %}
-</head>
-<body>
-    <header>
-        <h1>Calculations App</h1>
-        <nav>
-            <a href="{{ url_for('read_index') }}">Home</a>
-            <a href="{{ url_for('login_page') }}">Login</a>
-            <a href="{{ url_for('register_page') }}">Register</a>
-        </nav>
-    </header>
+    <!-- creates a block for additional head elements that other templates can override -->
+</head> <!-- closes head section-->
+<body> <!-- begins the body of the webpage, which contains the main content that is displayed to users -->
+    <header> <!-- defines header of the section -->
+        <h1>Calculations App</h1> <!-- main heading for the application -->
+        <nav> <!-- defines navigation section -->
+            <a href="{{ url_for('read_index') }}">Home</a> <!-- creates clickable link to the homepage -->
+            <a href="{{ url_for('login_page') }}">Login</a> <!-- creates a clickable link to the login page -->
+            <a href="{{ url_for('register_page') }}">Register</a> <!-- creates a clickable link to the register page -->
+        </nav> <!-- closes navigation section -->
+    </header> <!-- closes header section -->
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+    <main> <!-- defines the primary content area -->
+        {% block content %}{% endblock %} <!-- creates a block for the main content that other templates can override -->
+    </main> <!-- closes main content section -->
 
-    <footer>
-        <p>&copy; 2025 Calculations App. All rights reserved.</p>
-    </footer>
-
+    <footer> <!-- defines footer of the webpage -->
+        <p>&copy; 2026 Calculations App. All rights reserved.</p>
+    </footer> <!-- closes footer section -->
+    
+    <!-- JS section -->
     <script src="{{ url_for('static', path='js/script.js') }}"></script>
-</body>
-</html>
+    <!-- script = HTML tag used to include or execute JS -->
+    <!-- src = specifies the path to the JavaScript file -->
+    <!-- url_for = generates URL for JS file -->
+    <!-- closes element-->
+</body> <!-- closes body section-->
+</html> <!-- closes HTML doc -->
