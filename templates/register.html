@@ -1,58 +1,81 @@
+<!-- creates the user registration page -->
+<!-- allows someone to create a new account by entering username, email, first, last, and password -->
+
 {% extends "layout.html" %}
+<!-- extends the layout template (shared structure)-->
 
 {% block title %}Register{% endblock %}
+<!-- defines the title for the registration page -->
 
-{% block content %}
-<div class="min-h-screen bg-gray-100 py-6 flex flex-col justify-center sm:py-12">
-  <div class="relative py-3 sm:max-w-xl sm:mx-auto">
-    <div class="relative px-4 py-10 bg-white shadow-lg sm:rounded-3xl sm:p-20">
+{% block content %} <!-- defines the content for the registration page -->
+<div class="min-h-screen bg-gray-100 py-6 flex flex-col justify-center sm:py-12"> <!-- outer container-->
+  <div class="relative py-3 sm:max-w-xl sm:mx-auto"> <!-- inner container that holds the registration form -->
+    <div class="relative px-4 py-10 bg-white shadow-lg sm:rounded-3xl sm:p-20"> <!-- creates white box around the form -->
       <div class="max-w-md mx-auto">
         <div class="divide-y divide-gray-200">
           <div class="py-8 text-base leading-6 space-y-4 text-gray-700 sm:text-lg sm:leading-7">
-            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Create Account</h2>
+            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Create Account</h2> <!-- heading that appears on the page -->
             
+            <!-- where the page starts becoming interactive -->
             <!-- Alert for errors -->
             <div id="errorAlert" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
               <span id="errorMessage" class="block sm:inline"></span>
             </div>
+            <!-- creates the container for displaying error messages -->
+            <!-- JS uses the id to find the HTML element, Tailwind keeps it hidden at first -->
+            <!-- message is initially empty, JS inserts when needed -->
+            <!-- red = clear indicator something went wrong -->
 
             <!-- Alert for success -->
             <div id="successAlert" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
               <span id="successMessage" class="block sm:inline"></span>
             </div>
+            <!-- creates the container for displaying success messages -->
+            <!-- JS uses the id to find the HTML element, Tailwind keeps it hidden at first -->
+            <!-- message is initially empty, JS inserts when needed -->
+            <!-- green = clear indicator something was successful -->
 
-            <form id="registrationForm" class="space-y-6">
-              <div>
+            <!-- creating the registration form -->
+            <form id="registrationForm" class="space-y-6"> <!-- allows JS to locate form and listen for submissions -->
+              <!-- input fields -->
+                <div>
+                <!-- username field -->
                 <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
                 <input type="text" id="username" name="username" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
 
               <div>
+                <!-- email field -->
                 <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
                 <input type="email" id="email" name="email" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
 
               <div>
+                <!-- first name field -->
                 <label for="first_name" class="block text-sm font-medium text-gray-700">First Name</label>
                 <input type="text" id="first_name" name="first_name" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
 
               <div>
+                <!-- last name field -->
                 <label for="last_name" class="block text-sm font-medium text-gray-700">Last Name</label>
                 <input type="text" id="last_name" name="last_name" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
 
               <div>
+                <!-- password field -->
                 <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                 <input type="password" id="password" name="password" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
+              <!-- note: type="password" hides the input -->
 
               <div>
+                <!-- confirm password field -->
                 <label for="confirm_password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
                 <input type="password" id="confirm_password" name="confirm_password" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
@@ -63,12 +86,19 @@
                         class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                   Register
                 </button>
+                <!-- this creates the button that submits the form -->
+                <!-- type="submit" tells the browser that clicking the button should submit the form -->
+                <!-- JS will intercept the submission and handle it -->
               </div>
             </form>
 
+            <!-- login link -->
             <p class="mt-4 text-sm text-gray-600 text-center">
               Already have an account? 
               <a href="/login" class="font-medium text-indigo-600 hover:text-indigo-500">Log in</a>
+              <!-- displays a message underneath the registration form -->
+              <!-- if the user clicks the link, the browser navigates to /login -->
+              <!-- for users who already have an account -->
             </p>
           </div>
         </div>
@@ -77,8 +107,12 @@
   </div>
 </div>
 
+<!-- JS section -->
+<!-- makes page interactive -->
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function() { // requires HTML doc to finish loading before executing code
+    // gets references to HTML elements by their IDs, allowing JS to manipulate them
+    // variables act as references to the elements themselves for interactions
     const form = document.getElementById('registrationForm');
     const errorAlert = document.getElementById('errorAlert');
     const errorMessage = document.getElementById('errorMessage');
@@ -87,22 +121,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Helper function to show error
     function showError(message) {
-        errorMessage.textContent = message;
-        errorAlert.classList.remove('hidden');
-        successAlert.classList.add('hidden');
+        errorMessage.textContent = message; // inserts message into HTML element
+        errorAlert.classList.remove('hidden'); // makes the alert visible
+        successAlert.classList.add('hidden'); // hides the success alert if it was previously shown
     }
 
     // Helper function to show success
     function showSuccess(message) {
-        successMessage.textContent = message;
-        successAlert.classList.remove('hidden');
-        errorAlert.classList.add('hidden');
+        successMessage.textContent = message; // inserts message into HTML element
+        successAlert.classList.remove('hidden'); // makes the alert visible
+        errorAlert.classList.add('hidden'); // hides the error alert if it was previously shown
     }
+    // these helper functions make displaying messages much easier
+    // instead of writing the same three lines repeatedly, you would just call the helper functions
 
     // Helper function to validate email format
+    // checks whether the email address has a basic valid format
+    // uses regular expression (Regex)
     function isValidEmail(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
+    // ^ = start of string
+    // [^\s@]+ = one or more characters that are not whitespace or @
+    // @ = literal @ symbol
+    // \. = literal dot (.) symbol
+    // $ = end of string
+    // .test(email) = tests whether the email string matches the pattern defined by the regex
 
     // Helper function to validate password strength
     function isValidPassword(password) {
@@ -112,14 +156,17 @@ document.addEventListener('DOMContentLoaded', function() {
                /[0-9]/.test(password); // at least one number
     }
 
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
+    // listening for form submission
+    form.addEventListener('submit', async function(e) { // listens for the submit event on the form, which occurs when the user clicks the submit button or presses Enter while focused on an input field
+        e.preventDefault(); // prevents traditional form submission, which would reload the page and send data to the server in a default manner
 
         // Clear previous alerts
         errorAlert.classList.add('hidden');
         successAlert.classList.add('hidden');
+        // starts each submission with a clean display
 
         // Get form data
+        // creates a JS object that contains everything the user entered
         const formData = {
             username: form.username.value.trim(),
             email: form.email.value.trim(),
@@ -129,59 +176,65 @@ document.addEventListener('DOMContentLoaded', function() {
             last_name: form.last_name.value.trim()
         };
 
-        // Client-side validation
-        if (!formData.username || formData.username.length < 3) {
-            showError('Username must be at least 3 characters long');
+        // Client-side validation 
+        // makes checks on the data before sending it to the server (in the browser)
+        // validating username
+        if (!formData.username || formData.username.length < 3) { // checks username length
+            showError('Username must be at least 3 characters long'); // displays an error message if it does not meet the requirements
             return;
         }
-
-        if (!isValidEmail(formData.email)) {
-            showError('Please enter a valid email address');
+        // validating email
+        if (!isValidEmail(formData.email)) { // checks username format
+            showError('Please enter a valid email address'); // displays an error message if it does not meet the requirements
             return;
         }
-
-        if (!isValidPassword(formData.password)) {
-            showError('Password must be at least 8 characters long and contain uppercase, lowercase, and numbers');
+        // validating password
+        if (!isValidPassword(formData.password)) { // checks password against criteria
+            showError('Password must be at least 8 characters long and contain uppercase, lowercase, and numbers'); // displays an error message if it does not meet the requirements
             return;
         }
-
+        // confirming password
+        // checks that the password and confirm password fields contain the exact same values
         if (formData.password !== formData.confirm_password) {
-            showError('Passwords do not match');
+            showError('Passwords do not match'); // if they don't match, displays this error message
             return;
         }
 
+        // sends registration data to the backend
         try {
-            const response = await fetch('/auth/register', {
-                method: 'POST',
-                headers: {
+            const response = await fetch('/users/register', { // fetch() used to communicate with the server
+                method: 'POST', // sends info to the server
+                headers: { // tells the server that the data is being sent in json format
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData)
+                body: JSON.stringify(formData) // converts the JS object into a json string for the backend
             });
 
-            const data = await response.json();
-
+            const data = await response.json(); // sends a response to the frontend, convers from json to JS object
+            // checks if registration was successful
             if (!response.ok) {
-                throw new Error(data.detail || 'Registration failed');
+                throw new Error(data.detail || 'Registration failed'); // creates an error and sets a default message
             }
 
             // Show success message
             showSuccess('Registration successful! Redirecting to login...');
 
             // Redirect to login page after 2 seconds
-            setTimeout(() => {
-                window.location.href = '/login';
+            setTimeout(() => { // executes a function after a specified amount of time
+                window.location.href = '/login'; // changes the URL 
             }, 2000);
 
         } catch (error) {
-            showError(error.message || 'An error occurred during registration');
-        }
+            showError(error.message || 'An error occurred during registration'); // message that displays if no useful error message exists elsewhere
+        } // handles the errors using catch
     });
 
     // Real-time password match validation
+    // checks whetehr the password and confirm password field match while the user is fillin out the form
     const passwordInput = form.password;
     const confirmPasswordInput = form.confirm_password;
 
+    // validation function
     function validatePasswordMatch() {
         if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
             confirmPasswordInput.setCustomValidity("Passwords don't match");
@@ -189,7 +242,12 @@ document.addEventListener('DOMContentLoaded', function() {
             confirmPasswordInput.setCustomValidity('');
         }
     }
+    // checks that the user has entered something in the confirm password field 
+    // checks whether the passwords are diffeent 
+    // if both conditions are true, shows validation error on the confirm password field - browser can prevent form submission and displays message
+    // if passwords match, clears validation error
 
+    // these lines tell JS when to execute the function
     passwordInput.addEventListener('change', validatePasswordMatch);
     confirmPasswordInput.addEventListener('keyup', validatePasswordMatch);
 });
