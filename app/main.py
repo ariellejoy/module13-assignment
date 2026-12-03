@@ -40,6 +40,9 @@ from app.database import Base, get_db, engine
 @asynccontextmanager # decorator - helps manage what happens during startup and shutdown
 async def lifespan(app: FastAPI): # creates lifespan function, receives FastAPI app as input
     print("Creating tables...")
+
+    print("Registered tables:", Base.metadata.tables.keys())
+
     Base.metadata.create_all(bind=engine) # tells SQLAlchemy to look at defined db models and create the db tables if they don't already exist
     print("Tables created successfully!")
     yield # startup is finished, app can run 
