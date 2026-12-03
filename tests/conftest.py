@@ -216,6 +216,28 @@ def second_test_user(db_session: Session) -> User:
     logger.info(f"Created second test user ID: {user.id}")
     return user
 
+
+@pytest.fixture
+def e2e_test_user(db_session: Session) -> User:
+    """Create a user with known credentials for E2E authentication tests."""
+
+    password = "TestPass123!"
+
+    user = User(
+        first_name="Test",
+        last_name="User",
+        email=fake.unique.email(),
+        username=fake.unique.user_name(),
+        password=get_password_hash(password)
+    )
+
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+
+    return user
+
+
 @pytest.fixture
 def auth_headers(test_user: User) -> Dict[str, str]:
     """
