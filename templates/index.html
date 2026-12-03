@@ -1,8 +1,19 @@
+<!-- defines the homepage of the application -->
+
 {% extends "layout.html" %}
+<!-- extends the layout template, inherits parent styles (common structure)-->
 
 {% block title %}Home{% endblock %}
+<!-- defines a title section for the page -->
+<!-- content = Home -->
+<!-- endblock = end of the section-->
 
+<!-- new block for main content -->
 {% block content %}
 <h2>Welcome to the Calculations App</h2>
+<!-- h2 = heading tag, second-level heading -->
+<!-- displays the heading welcoming users to the application -->
 <p>Please login or register to start using the application.</p>
-{% endblock %}
+<!-- p = paragraph tag -->
+<!-- displays a message instructing users on how to access the application -->
+{% endblock %} <!-- marks end of content -->
