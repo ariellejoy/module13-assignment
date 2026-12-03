@@ -1,62 +1,87 @@
+<!-- creates the login page where users can enter their username/password and access the app if successful -->
+
 {% extends "layout.html" %}
+<!-- extends the layout template -->
 
-{% block title %}Login{% endblock %}
+{% block title %}Login{% endblock %} <!-- defines block title with Login title (overrides default) -->
 
-{% block content %}
-<div class="min-h-screen bg-gray-100 py-6 flex flex-col justify-center sm:py-12">
-  <div class="relative py-3 sm:max-w-xl sm:mx-auto">
-    <div class="relative px-4 py-10 bg-white shadow-lg sm:rounded-3xl sm:p-20">
-      <div class="max-w-md mx-auto">
-        <div class="divide-y divide-gray-200">
-          <div class="py-8 text-base leading-6 space-y-4 text-gray-700 sm:text-lg sm:leading-7">
-            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Welcome Back</h2>
+{% block content %} <!-- starts content block-->
+<!-- creating the login page layout -->
+<!-- section uses HTML div elements and Tailwind CSS classes to control the appearance and positioning of the login form -->
+<div class="min-h-screen bg-gray-100 py-6 flex flex-col justify-center sm:py-12"> <!-- outermost container for the page -->
+  <div class="relative py-3 sm:max-w-xl sm:mx-auto"> <!-- creates another container inside the first one -->
+    <div class="relative px-4 py-10 bg-white shadow-lg sm:rounded-3xl sm:p-20"> <!-- creates the white "card" that contains the login form -->
+      <div class="max-w-md mx-auto"> <!-- creates another container with a max width and centered horizontally -->
+        <div class="divide-y divide-gray-200"> <!-- creates dividers between form sections inside the container -->
+          <div class="py-8 text-base leading-6 space-y-4 text-gray-700 sm:text-lg sm:leading-7"> <!-- spacing and typography of the form -->
+            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Welcome! </h2> <!-- displays heading -->
             
             <!-- Alert for errors -->
+            <!-- creates the section where error messages will be displayed -->
             <div id="errorAlert" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
               <span id="errorMessage" class="block sm:inline"></span>
             </div>
+            <!-- error is inserted dynamically by JS when something goes wrong-->
 
             <!-- Alert for success -->
+            <!-- creates the section where success messages will be displayed -->
             <div id="successAlert" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
               <span id="successMessage" class="block sm:inline"></span>
             </div>
+            <!-- success is inserted dynamically by JS when the login is successful -->
 
+            <!-- creates the login form itself -->
             <form id="loginForm" class="space-y-6" onsubmit="return false;">
+                <!-- form = HTML tag used to create a form for user input -->
+                <!-- id = unique identifier for the form -->
+                <!-- class = applies Tailwind CSS classes for styling and spacing -->
+                <!-- onsubmit = prevents default form submission -->
+
               <div>
+                <!-- username field -->
                 <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
                 <input type="text" id="username" name="username" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
 
               <div>
+                <!-- password field -->
                 <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                 <input type="password" id="password" name="password" required
                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
               </div>
+              <!-- user input is concealed -->
 
+              <!-- creates a container for the remember me checkbox and forgot password link -->
               <div class="flex items-center justify-between">
                 <div class="flex items-center">
                   <input id="remember" name="remember" type="checkbox" 
                          class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
                   <label for="remember" class="ml-2 block text-sm text-gray-900">Remember me</label>
                 </div>
+                <!-- user can check or uncheck this box -->
+                <!-- JS checks whether this box has been selected and saves user preferences -->
 
                 <div class="text-sm">
                   <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500">Forgot password?</a>
                 </div>
               </div>
+              <!-- displays link but password recovery functionality has not been implemented here -->
 
               <div>
-                <button type="submit" 
+                <!-- important attribute, clicking the button attempts to submit the form -->
+                <button type="submit"
                         class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                   Sign in
-                </button>
+                </button> <!-- creates sign in button -->
               </div>
             </form>
 
+            <!-- the registration link -->
             <p class="mt-4 text-sm text-gray-600 text-center">
               Don't have an account? 
               <a href="/register" class="font-medium text-indigo-600 hover:text-indigo-500">Register now</a>
+              <!-- creates a link to the registration page -->
             </p>
           </div>
         </div>
@@ -65,45 +90,55 @@
   </div>
 </div>
 
+<!-- JS section -->
 <script>
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // document = current webpage 
+    // addEventListener = listens for events on the document
+    // DOMContentLoaded = event that fires when the initial HTML document has been completely loaded and parsed
+    // function() = defines a function that will be executed when the event occurs
+
     // Get form and alert elements
+    // retrieves the form and alert elements from the DOM using their IDs and assigns them to variables for later use
+    // const = declares a constant variable that cannot be reassigned
     const form = document.getElementById('loginForm');
-    const errorAlert = document.getElementById('errorAlert');
-    const errorMessage = document.getElementById('errorMessage');
-    const successAlert = document.getElementById('successAlert');
-    const successMessage = document.getElementById('successMessage');
+    const errorAlert = document.getElementById('errorAlert'); // stores the red error notification container
+    const errorMessage = document.getElementById('errorMessage'); // stores the actual error text
+    const successAlert = document.getElementById('successAlert'); // stores the green success notification container
+    const successMessage = document.getElementById('successMessage'); // stores the actual success text
 
     // Verify elements exist
     if (!form || !errorAlert || !errorMessage || !successAlert || !successMessage) {
-        console.error('Required elements not found');
-        return;
+        console.error('Required elements not found'); // displays this message if any of the above elements are not found in the DOM
+        return; // stops executing the current function
     }
+    // || reads as OR 
 
+    // creates error function and displays error message
     function showError(message) {
-        errorMessage.textContent = message;
-        errorAlert.classList.remove('hidden');
-        successAlert.classList.add('hidden');
+        errorMessage.textContent = message; // sets the error message based on what is passed to the function
+        errorAlert.classList.remove('hidden'); // makes the alert visible by removing the hidden class
+        successAlert.classList.add('hidden'); // hides the success alert in case it was previously shown
     }
-
+    // creates success function and displays success message
     function showSuccess(message) {
-        successMessage.textContent = message;
-        successAlert.classList.remove('hidden');
-        errorAlert.classList.add('hidden');
+        successMessage.textContent = message; // sets the success message based on what is passed to the function
+        successAlert.classList.remove('hidden'); // makes the success alert visible by removing the hidden class
+        errorAlert.classList.add('hidden'); // hides the error alert in case it was previously shown
     }
 
-    function storeTokens(tokenData) {
-        localStorage.setItem('access_token', tokenData.access_token);
-        localStorage.setItem('refresh_token', tokenData.refresh_token);
-        localStorage.setItem('token_expires', tokenData.expires_at);
-        localStorage.setItem('user_id', tokenData.user_id);
-        localStorage.setItem('username', tokenData.username);
+    function storeTokens(tokenData) { // stores authentication information
+        localStorage.setItem('access_token', tokenData.access_token); // used to authenticate requests to the server
+        localStorage.setItem('refresh_token', tokenData.refresh_token); // used to obtain a new access token
+        localStorage.setItem('token_expires', tokenData.expires_at); // records when the access token will expire
+        localStorage.setItem('user_id', tokenData.user_id); // stores the unique identifier for the logged-in user
+        localStorage.setItem('username', tokenData.username); // stores the username of the logged-in user
     }
 
     // Handle form submission
     form.addEventListener('submit', async function(e) {
-        e.preventDefault();
+        e.preventDefault(); // prevents the default form submission behavior, allowing for custom handling
 
         // Clear previous alerts
         errorAlert.classList.add('hidden');
@@ -111,30 +146,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Get form data
         const formData = {
-            username: form.username.value.trim(),
-            password: form.password.value
+            username: form.username.value.trim(), // gets username and trims whitespace
+            password: form.password.value // gets password
         };
 
         // Basic validation
-        if (!formData.username || !formData.password) {
-            showError('Please fill in all fields');
-            return;
+        if (!formData.username || !formData.password) { // checks whether the username or passwrod is missing
+            showError('Please fill in all fields'); // if empty, displays this error message
+            return; // stops login process
         }
-
+        // sending the login request to the backend using fetch API
         try {
-            const response = await fetch('/auth/login', {
-                method: 'POST',
-                headers: {
+            const response = await fetch('/users/login', {
+                method: 'POST', // sends info to the server
+                headers: { // tells the server info is formatted as json
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData)
+                body: JSON.stringify(formData) // converts JS object to JSON string to send to the server
             });
 
-            const data = await response.json();
+            const data = await response.json(); // reads the response from the server and parses it as JSON
 
+            // checks whether the server returned a successful http response
             if (!response.ok) {
                 throw new Error(data.detail || 'Login failed');
             }
+            // if succesfful, continues
+            // if not successful, throws an error with the above message
 
             // Store tokens and user data
             storeTokens(data);
@@ -143,12 +181,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (form.remember.checked) {
                 localStorage.setItem('remember_login', 'true');
                 localStorage.setItem('remembered_username', formData.username);
-            } else {
+            } // if checked, saves setting and username to local storage 
+            else {
                 localStorage.removeItem('remember_login');
                 localStorage.removeItem('remembered_username');
-            }
+            } // if unchecked, removes setting and username from local storage
 
-            showSuccess('Login successful! Redirecting...');
+            showSuccess('Login successful! Redirecting...'); // displays successful login message
 
             // Redirect to dashboard
             setTimeout(() => {
@@ -157,16 +196,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
         } catch (error) {
             showError(error.message || 'Invalid username or password');
-        }
+        } // if something goes wrong in the login process, this catches the error
     });
 
     // Load remembered username if exists
+    // this runs when the page loads and checks if the user previously selected "remember me" and stored their username in local storage
     if (localStorage.getItem('remember_login') === 'true') {
-        const rememberedUsername = localStorage.getItem('remembered_username');
-        if (rememberedUsername) {
+        const rememberedUsername = localStorage.getItem('remembered_username'); // retrieves username
+        if (rememberedUsername) { // automatically fills in the field
             form.username.value = rememberedUsername;
-            form.remember.checked = true;
-        }
+            form.remember.checked = true; // checks the remember me box if the username was remembered
+        } // note: user will still have to enter their password
     }
 });
 </script>
