@@ -350,6 +350,11 @@ def page(browser_context: Browser):
         page.close()
         context.close()
 
+@pytest.fixture
+def base_url(fastapi_server):
+    """Provide the running FastAPI server URL."""
+    return fastapi_server.rstrip("/")
+
 # ======================================================================================
 # Pytest Command-Line Options
 # ======================================================================================
